@@ -20,20 +20,20 @@ export class ToolBase {
     this.lineType = Painter.LINETYPE_NONE;
   }
 
-  /** @param {Painter} oe * */
+  /** @param {Painter} oe */
   init(oe) {}
   kill() {}
 
-  /** @param {Painter} oe * */
+  /** @param {Painter} oe */
   downHandler(oe) {
     this.startX = oe.mouseX;
     this.startY = oe.mouseY;
   }
 
-  /** @param {Painter} oe * */
+  /** @param {Painter} oe */
   upHandler(oe) {}
 
-  /** @param {Painter} oe * */
+  /** @param {Painter} oe */
   moveHandler(oe) {}
   /** @param {Painter} oe */
   rollOverHandler(oe) {}
@@ -46,7 +46,7 @@ export class ToolBase {
   /** @param {KeyboardEvent} e */
   keyUpHandler(e) {}
   cancelBezier() {}
-  /** @param {Painter} oe * */
+  /** @param {Painter} oe */
   transformForZoom(oe) {
     var ctx = oe.destCanvasCtx;
     ctx.translate(oe.canvasWidth * 0.5, oe.canvasHeight * 0.5);
@@ -287,7 +287,7 @@ export class DrawToolBase extends ToolBase {
   /**
    * FreeHand (手書き)
    *  @param {Painter} oe
-   * */
+   */
   freeHandDownHandler(oe) {
     //Register undo first;
     oe._pushUndo();
@@ -421,7 +421,7 @@ export class DrawToolBase extends ToolBase {
   /**
    * Line (直線)
    *  @param {Painter} oe
-   * */
+   */
   lineDownHandler(oe) {
     this.isUpMove = false;
     this.startX = Math.floor(oe.mouseX);
@@ -463,7 +463,7 @@ export class DrawToolBase extends ToolBase {
    *  @param {Painter} oe
    *  @param {number} [mx]
    *  @param {number} [my]
-   * */
+   */
   drawLineCursor(oe, mx = 0, my = 0) {
     if (!mx) mx = Math.floor(oe.mouseX);
     if (!my) my = Math.floor(oe.mouseY);
@@ -491,7 +491,7 @@ export class DrawToolBase extends ToolBase {
   /**
    *  Bezier (BZ曲線)
    *  @param {Painter} oe
-   * */
+   */
   bezierDownHandler(oe) {
     oe.isBezierActive = true;
     this.isUpMove = false;
