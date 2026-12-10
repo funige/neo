@@ -1,4 +1,4 @@
-/*! PaintBBS NEO v1.8.19 | https://github.com/funige/neo */
+/*! PaintBBS NEO v1.8.20 | https://github.com/funige/neo */
 /*! Includes this MIT-licensed library (the license below applies only to it):
  *
  *   lz-string (https://github.com/pieroxy/lz-string)
@@ -535,7 +535,7 @@
 
   // src/neo.js
   var Neo = {};
-  Neo.version = "1.8.19";
+  Neo.version = "1.8.20";
   Neo.painter;
   Neo.fullScreen = false;
   Neo.uploaded = false;
@@ -1457,7 +1457,7 @@
       }
       this.draw(Neo.painter.foregroundColor);
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
   };
@@ -1511,7 +1511,7 @@
           break;
       }
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
     drawTone() {
@@ -1587,7 +1587,7 @@
         this.drawOnce = true;
       }
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
     draw() {
@@ -1654,7 +1654,7 @@
       }
       this.draw(Neo.painter.foregroundColor);
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
   };
@@ -1713,7 +1713,7 @@
       }
       this.draw(Neo.painter.foregroundColor);
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
   };
@@ -1761,7 +1761,7 @@
     update() {
       this.draw(Neo.painter.maskColor);
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
     /**
@@ -1831,7 +1831,7 @@
       this.mode = Neo.painter.drawType;
       this.draw(Neo.painter.foregroundColor);
       if (this.label) {
-        this.label.innerHTML = this.toolStrings[this.mode];
+        this.label.textContent = this.toolStrings[this.mode];
       }
     }
   };
@@ -2015,7 +2015,7 @@
         this.slider.style.width = width.toFixed(2) + "px";
       }
       if (this.label instanceof HTMLElement) {
-        this.label.innerHTML = this.prefix + this.value.toFixed(0);
+        this.label.textContent = this.prefix + this.value.toFixed(0);
       }
     }
   };
@@ -2161,7 +2161,7 @@
       if (this.slider instanceof HTMLElement) {
         this.slider.style.height = height.toFixed(2) + "px";
         if (this.label instanceof HTMLElement) {
-          this.label.innerHTML = this.value + "px";
+          this.label.textContent = this.value + "px";
         }
         this.slider.style.backgroundColor = Neo.painter.foregroundColor;
       }
@@ -2576,7 +2576,7 @@
       this.markElement.style.left = markX + "px";
       var seekX = this.seek / this.length * this.width;
       this.seekElement.style.width = seekX + "px";
-      this.textElement.innerHTML = this.seek + "/" + this.length;
+      this.textElement.textContent = this.seek + "/" + this.length;
     }
     /** @param {TouchEvent|PointerEvent} e */
     _touchHandler(e) {
@@ -5758,7 +5758,7 @@
       text.setAttribute("contentEditable", "true");
       text.spellcheck = false;
       text.className = "inputText";
-      text.innerHTML = "";
+      text.textContent = "";
       text.style.display = "none";
       (_a = this.container) == null ? void 0 : _a.appendChild(text);
       this.inputText = text;
