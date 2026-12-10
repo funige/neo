@@ -707,7 +707,7 @@ export class Painter {
     text.setAttribute("contentEditable", "true");
     text.spellcheck = false;
     text.className = "inputText";
-    text.innerHTML = "";
+    text.textContent = "";
 
     text.style.display = "none";
     //  text.style.userSelect = "none";

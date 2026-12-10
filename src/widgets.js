@@ -778,7 +778,7 @@ export class PenTip extends ToolTip {
 
     this.draw(Neo.painter.foregroundColor);
     if (this.label) {
-      this.label.innerHTML = this.toolStrings[this.mode];
+      this.label.textContent = this.toolStrings[this.mode];
     }
   }
 }
@@ -851,7 +851,7 @@ export class Pen2Tip extends ToolTip {
         break;
     }
     if (this.label) {
-      this.label.innerHTML = this.toolStrings[this.mode];
+      this.label.textContent = this.toolStrings[this.mode];
     }
   }
 
@@ -953,7 +953,7 @@ export class EraserTip extends ToolTip {
       this.drawOnce = true;
     }
     if (this.label) {
-      this.label.innerHTML = this.toolStrings[this.mode];
+      this.label.textContent = this.toolStrings[this.mode];
     }
   }
 
@@ -1039,7 +1039,7 @@ export class EffectTip extends ToolTip {
 
     this.draw(Neo.painter.foregroundColor);
     if (this.label) {
-      this.label.innerHTML = this.toolStrings[this.mode];
+      this.label.textContent = this.toolStrings[this.mode];
     }
   }
 }
@@ -1115,7 +1115,7 @@ export class Effect2Tip extends ToolTip {
 
     this.draw(Neo.painter.foregroundColor);
     if (this.label) {
-      this.label.innerHTML = this.toolStrings[this.mode];
+      this.label.textContent = this.toolStrings[this.mode];
     }
   }
 }
@@ -1179,7 +1179,7 @@ export class MaskTip extends ToolTip {
   update() {
     this.draw(Neo.painter.maskColor);
     if (this.label) {
-      this.label.innerHTML = this.toolStrings[this.mode];
+      this.label.textContent = this.toolStrings[this.mode];
     }
   }
 
@@ -1265,7 +1265,7 @@ export class DrawTip extends ToolTip {
     this.mode = Neo.painter.drawType;
     this.draw(Neo.painter.foregroundColor);
     if (this.label) {
-      this.label.innerHTML = this.toolStrings[this.mode];
+      this.label.textContent = this.toolStrings[this.mode];
     }
   }
 }
@@ -1484,7 +1484,7 @@ export class ColorSlider {
       this.slider.style.width = width.toFixed(2) + "px";
     }
     if (this.label instanceof HTMLElement) {
-      this.label.innerHTML = this.prefix + this.value.toFixed(0);
+      this.label.textContent = this.prefix + this.value.toFixed(0);
     }
   }
 }
@@ -1661,7 +1661,7 @@ export class SizeSlider {
     if (this.slider instanceof HTMLElement) {
       this.slider.style.height = height.toFixed(2) + "px";
       if (this.label instanceof HTMLElement) {
-        this.label.innerHTML = this.value + "px";
+        this.label.textContent = this.value + "px";
       }
       this.slider.style.backgroundColor = Neo.painter.foregroundColor;
     }
@@ -2208,7 +2208,7 @@ export class ViewerBar {
 
     var seekX = (this.seek / this.length) * this.width;
     this.seekElement.style.width = seekX + "px";
-    this.textElement.innerHTML = this.seek + "/" + this.length;
+    this.textElement.textContent = this.seek + "/" + this.length;
   }
   /** @param {TouchEvent|PointerEvent} e */
   _touchHandler(e) {
