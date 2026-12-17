@@ -164,6 +164,8 @@ NEO の入っていない掲示板に投稿して、動作を確認すること�
 -->
 
 ## <a name="history">履歴</a>
+#### ver1.8.21 (2026/12/17)
+NEOのv1.6.5から"beforeunload"イベント検出時にページ移動時の描画途中の画像を保存していましたが、iPadでは機能しないため"pagehide"イベント検出時に戻しました。  
 #### ver1.8.20 (2026/12/10)
 ##### innerHTMLをtextContentに置き換え
 - XSS防止のため、HTMLである必要がないラベルの表示をinnerHTMLからtextContentに置き換えました。    
