@@ -224,19 +224,17 @@ const init2 = function () {
       }
     }
   }
-  window.addEventListener(
-    // "pagehide",
-    "beforeunload", //ブラウザを終了した時にも復元データを保存
-    function (e) {
-      if (!Neo.uploaded && Neo.painter.isDirty()) {
-        Neo.painter.saveSession();
-      } else if (Neo.uploaded) {
-        //投稿完了時にクリア
-        Neo.painter.clearSession();
-      }
-    },
-    false,
-  );
+  //ページ移動時に保存、投稿時にクリア
+  const saveOrClear = () => {
+    if (!Neo.uploaded && Neo.painter.isDirty()) {
+      Neo.painter.saveSession();
+    } else if (Neo.uploaded) {
+      Neo.painter.clearSession(); // 投稿完了時にクリア
+    }
+  };
+
+  window.addEventListener("pagehide", () => saveOrClear());
+
   /**
    * Chromeのメモリーセーバによるタブ破棄対策
    * 非アクティブになった時にタイトルタグにアスタリスクを追加
