@@ -634,6 +634,27 @@ export class ActionManager {
       const width = item[4];
       const height = item[5];
       oe.flipH(layer, x, y, width, height);
+
+      // 次がレイヤー1の全画面の反転なら、描き直しは次の回にまとめる
+      const isFullCanvas =
+        x === 0 &&
+        y === 0 &&
+        width === oe.canvasWidth &&
+        height === oe.canvasHeight;
+      const next = this._items[this._head + 1];
+      const paired =
+        isFullCanvas &&
+        layer === 0 &&
+        this._head + 1 < this._mark &&
+        next?.[0] === "flipH" &&
+        next[1] === 1 &&
+        [2, 3, 4, 5].every((i) => next[i] === item[i]);
+
+      if (paired) {
+        const callback = arguments[1];
+        if (typeof callback == "function") callback(true);
+        return;
+      }
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 

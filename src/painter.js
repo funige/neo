@@ -902,6 +902,8 @@ export class Painter {
       if (key === "w") this.setToolByType(Painter.TOOLTYPE_BRUSH);
       //消しゴム
       if (key === "e") this.setToolByType(Painter.TOOLTYPE_ERASER);
+      //画像の左右反転
+      if (key === "h") Neo.flipHAllLayers();
       //全消し
       if (
         document.activeElement != this.inputText &&
@@ -4399,6 +4401,25 @@ Neo.setColor = function (color) {
     colorTip.setColor(color);
   }
 };
+
+/**
+ * 画像の左右反転
+ * @returns {void}
+ * @description Layer0 Layer1 を左右反転。画像の一部ではなく全体を反転する。
+ */
+Neo.flipHAllLayers = function () {
+  const oe = Neo.painter;
+  const w = oe.canvasWidth;
+  const h = oe.canvasHeight;
+
+  for (const layer of [0, 1]) {
+    oe._pushUndo(); // アンドゥ保存
+    oe._actionMgr.push("flipH", layer, 0, 0, w, h); // 動画に記録
+    oe.flipH(layer, 0, 0, w, h); // ピクセルを反転
+  }
+  oe.updateDestCanvas(0, 0, w, h);
+};
+
 // デバッグ用: コンソールから状態を確認できるようにする
 /** @ts-ignore */
 window["__neodebug"] = () => {

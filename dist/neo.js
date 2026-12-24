@@ -1,4 +1,4 @@
-/*! PaintBBS NEO v1.8.21 | https://github.com/funige/neo */
+/*! PaintBBS NEO v1.8.22 | https://github.com/funige/neo */
 /*! Includes this MIT-licensed library (the license below applies only to it):
  *
  *   lz-string (https://github.com/pieroxy/lz-string)
@@ -535,7 +535,7 @@
 
   // src/neo.js
   var Neo = {};
-  Neo.version = "1.8.21";
+  Neo.version = "1.8.22";
   Neo.painter;
   Neo.fullScreen = false;
   Neo.uploaded = false;
@@ -634,6 +634,8 @@
   Neo.setColors = function(colors) {
   };
   Neo.setColor = function(color) {
+  };
+  Neo.flipHAllLayers = function() {
   };
   Neo.pExit = function() {
   };
@@ -3099,6 +3101,14 @@
         const width2 = item[4];
         const height2 = item[5];
         oe.flipH(layer2, x2, y2, width2, height2);
+        const isFullCanvas = x2 === 0 && y2 === 0 && width2 === oe.canvasWidth && height2 === oe.canvasHeight;
+        const next = this._items[this._head + 1];
+        const paired = isFullCanvas && layer2 === 0 && this._head + 1 < this._mark && (next == null ? void 0 : next[0]) === "flipH" && next[1] === 1 && [2, 3, 4, 5].every((i) => next[i] === item[i]);
+        if (paired) {
+          const callback2 = arguments[1];
+          if (typeof callback2 == "function") callback2(true);
+          return;
+        }
       }
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
       var callback = arguments[1];
@@ -5889,6 +5899,7 @@
         if (key === "b") this.setToolByType(_Painter.TOOLTYPE_PEN);
         if (key === "w") this.setToolByType(_Painter.TOOLTYPE_BRUSH);
         if (key === "e") this.setToolByType(_Painter.TOOLTYPE_ERASER);
+        if (key === "h") Neo.flipHAllLayers();
         if (document.activeElement != this.inputText && key && ["delete", "backspace"].includes(key)) {
           this._pushUndo();
           this._actionMgr.eraseAll();
@@ -8773,6 +8784,17 @@
     if (colorTip) {
       colorTip.setColor(color);
     }
+  };
+  Neo.flipHAllLayers = function() {
+    const oe = Neo.painter;
+    const w = oe.canvasWidth;
+    const h = oe.canvasHeight;
+    for (const layer of [0, 1]) {
+      oe._pushUndo();
+      oe._actionMgr.push("flipH", layer, 0, 0, w, h);
+      oe.flipH(layer, 0, 0, w, h);
+    }
+    oe.updateDestCanvas(0, 0, w, h);
   };
   window["__neodebug"] = () => {
     var _a;

@@ -101,6 +101,8 @@
   </select>
   Stabilizer
   <p></p>
+  <button id="neo-flipHAllLayers">左右反転</button>
+  <p></p>
   <input
     id="neo-colorPicker"
     type="color" />
@@ -114,6 +116,10 @@
     const stabilizeLevel = document.getElementById('neo-stabilizeLevel');
     stabilizeLevel.addEventListener("input", (e) => {
       Neo.setStabilizeLevel(e.target.value);
+    });
+    const flipHAllLayers = document.getElementById('neo-flipHAllLayers');
+    flipHAllLayers.addEventListener("click", (e) => {
+      Neo.flipHAllLayers();
     });
     const colorPicker = document.getElementById('neo-colorPicker');
     colorPicker.addEventListener("input", (e) => {
