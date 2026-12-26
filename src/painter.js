@@ -903,7 +903,7 @@ export class Painter {
       //消しゴム
       if (key === "e") this.setToolByType(Painter.TOOLTYPE_ERASER);
       //画像の左右反転
-      if (key === "h") Neo.flipHAllLayers();
+      if (key === "h" && !e.repeat && !this.isMouseDown) Neo.flipHAllLayers();
       //全消し
       if (
         document.activeElement != this.inputText &&
@@ -4412,14 +4412,15 @@ Neo.flipHAllLayers = function () {
   const w = oe.canvasWidth;
   const h = oe.canvasHeight;
 
+  oe._pushUndo(); // アンドゥを一回分にまとめる
   for (const layer of [0, 1]) {
-    oe._pushUndo(); // アンドゥ保存
-    oe._actionMgr.push("flipH", layer, 0, 0, w, h); // 動画に記録
+    if (layer === 1) oe._actionMgr.step(); // 動画のステップを分ける
+    const mark = layer === 1 ? ["paired"] : [];
+    oe._actionMgr.push("flipH", layer, 0, 0, w, h, ...mark); // 動画に記録
     oe.flipH(layer, 0, 0, w, h); // ピクセルを反転
   }
   oe.updateDestCanvas(0, 0, w, h);
 };
-
 // デバッグ用: コンソールから状態を確認できるようにする
 /** @ts-ignore */
 window["__neodebug"] = () => {
