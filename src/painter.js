@@ -1036,7 +1036,7 @@ export class Painter {
     // 右クリック時のカラーピッカーのガード
     if (this.isMouseDownRight) {
       this.isMouseDownRight = false;
-      if (e.target instanceof HTMLElement && !this.isWidget(e.target)) {
+      if (e.target instanceof Element && !this.isWidget(e.target)) {
         this.pickColor(this.mouseX, this.mouseY);
         return;
       }
@@ -1072,7 +1072,7 @@ export class Painter {
           this.sliderTool.target = Neo.sliders[Neo.SLIDERTYPE_SIZE].element;
           this.sliderTool.isAlt = true;
         }
-      } else if (e.target instanceof HTMLElement && this.isWidget(e.target)) {
+      } else if (e.target instanceof Element && this.isWidget(e.target)) {
         // UI操作時のツール切り替え（dummyToolへの差し替え）
         this.isMouseDown = false;
         this.pushTool(this.dummyTool);
@@ -3927,7 +3927,7 @@ export class Painter {
     //  ツール領域・ボタン類
     if (
       element.closest(
-        "#neo-tools, .NEO .buttonOn, .NEO .buttonOff, .NEO .inputText",
+        "#neo-tools, #neo-upper, .NEO .buttonOn, .NEO .buttonOff, .NEO .inputText",
       )
     ) {
       return true;

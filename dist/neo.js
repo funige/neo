@@ -1,4 +1,4 @@
-/*! PaintBBS NEO v1.8.22 | https://github.com/funige/neo */
+/*! PaintBBS NEO v1.8.23 | https://github.com/funige/neo */
 /*! Includes this MIT-licensed library (the license below applies only to it):
  *
  *   lz-string (https://github.com/pieroxy/lz-string)
@@ -535,7 +535,7 @@
 
   // src/neo.js
   var Neo = {};
-  Neo.version = "1.8.22";
+  Neo.version = "1.8.23";
   Neo.painter;
   Neo.fullScreen = false;
   Neo.uploaded = false;
@@ -5999,7 +5999,7 @@
       }
       if (this.isMouseDownRight) {
         this.isMouseDownRight = false;
-        if (e.target instanceof HTMLElement && !this.isWidget(e.target)) {
+        if (e.target instanceof Element && !this.isWidget(e.target)) {
           this.pickColor(this.mouseX, this.mouseY);
           return;
         }
@@ -6029,7 +6029,7 @@
             this.sliderTool.target = Neo.sliders[Neo.SLIDERTYPE_SIZE].element;
             this.sliderTool.isAlt = true;
           }
-        } else if (e.target instanceof HTMLElement && this.isWidget(e.target)) {
+        } else if (e.target instanceof Element && this.isWidget(e.target)) {
           this.isMouseDown = false;
           this.pushTool(this.dummyTool);
         }
@@ -8342,7 +8342,7 @@
       const root = element.closest("#NEO");
       if (!root) return false;
       if (element.closest(
-        "#neo-tools, .NEO .buttonOn, .NEO .buttonOff, .NEO .inputText"
+        "#neo-tools, #neo-upper, .NEO .buttonOn, .NEO .buttonOff, .NEO .inputText"
       )) {
         return true;
       }
