@@ -126,7 +126,16 @@ export class Commands {
         this.data.redo();
       }
     };
-
+    this.flipHAllLayers = class extends this.CommandBase {
+      /** @param {Painter} data */
+      constructor(data) {
+        super();
+        this.data = data;
+      }
+      execute() {
+        Neo.flipHAllLayers();
+      }
+    };
     this.WindowCommand = class extends this.CommandBase {
       /** @param {Painter} data */
       constructor(data) {

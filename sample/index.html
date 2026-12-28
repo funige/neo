@@ -23,7 +23,7 @@
         return result;
       }, {});
     const appw = params.w || 400;
-    const apph = params.h || 460;
+    const apph = params.h || 480;
     const w = params.iw || 300;
     const h = params.ih || 300;
   </script>
@@ -40,6 +40,7 @@
             <param name="image_height" value="${h}">
             <param name="thumbnail_type" value="animation">
             <param name="neo_show_right_button" value="true">
+            <param name="neo_show_flipHAllLayers_button" value="true">
             <param name="neo_disable_grid_touch_move" value="true">
             <param name="neo_disable_turn_original_glitch" value="true">
             <param name="neo_enable_zoom_out" value="true">
@@ -96,6 +97,8 @@
   </select>
   Stabilizer
   <p></p>
+  <button id="neo-flipHAllLayers">左右反転</button>
+  <p></p>
   <input
     id="neo-colorPicker"
     type="color" />
@@ -109,6 +112,10 @@
     const stabilizeLevel = document.getElementById('neo-stabilizeLevel');
     stabilizeLevel.addEventListener("input", (e) => {
       Neo.setStabilizeLevel(e.target.value);
+    });
+    const flipHAllLayers = document.getElementById('neo-flipHAllLayers');
+    flipHAllLayers.addEventListener("click", (e) => {
+      Neo.flipHAllLayers();
     });
     const colorPicker = document.getElementById('neo-colorPicker');
     colorPicker.addEventListener("input", (e) => {

@@ -64,7 +64,8 @@ export class ActionManager {
     if (!Neo.isAnimation) return;
 
     if (this._head > 0) {
-      this._head--;
+      const paired = this._items[this._head - 1]?.[6] === "paired";
+      this._head -= paired ? 2 : 1;
     }
   }
 
@@ -72,10 +73,10 @@ export class ActionManager {
     if (!Neo.isAnimation) return;
 
     if (this._head < this._items.length) {
-      this._head++;
+      const paired = this._items[this._head + 1]?.[6] === "paired";
+      this._head += paired ? 2 : 1;
     }
   }
-
   push() {
     if (!Neo.isAnimation) return;
 
@@ -628,12 +629,14 @@ export class ActionManager {
       oe.flipH(layer, x, y, width, height);
     } else {
       const item = arguments[0];
-      const layer = item[1];
-      const x = item[2];
-      const y = item[3];
-      const width = item[4];
-      const height = item[5];
-      oe.flipH(layer, x, y, width, height);
+      oe.flipH(item[1], item[2], item[3], item[4], item[5]);
+
+      // 次が対になる反転なら、ここで一緒に処理する
+      const next = this._items[this._head + 1];
+      if (next?.[6] === "paired") {
+        oe.flipH(next[1], next[2], next[3], next[4], next[5]);
+        this._head++;
+      }
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 

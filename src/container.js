@@ -951,6 +951,20 @@ const initButtons = function () {
       RedoCommand.execute();
     };
   }
+  const neo_flipHAllLayers = new Button().init("neo-flipHAllLayers");
+  if (neo_flipHAllLayers) {
+    neo_flipHAllLayers.onmouseup = function () {
+      const flipHAllLayers = new commands.flipHAllLayers(Neo.painter);
+      flipHAllLayers.execute();
+    };
+  }
+
+  if (Neo.config.neo_show_flipHAllLayers_button == "true") {
+    if (neo_flipHAllLayers?.element) {
+      neo_flipHAllLayers.element.style.display = "inline-block";
+    }
+  }
+
   const neo_window = new Button().init("neo-window");
   if (neo_window) {
     neo_window.onmouseup = function () {
@@ -1722,6 +1736,12 @@ const createContainer = function (applet) {
     '<div id="neo-redo">[やり直し]</div> ' +
     '<div id="neo-undo">[元に戻す]</div> ' +
     '<div id="neo-fill">[塗り潰し]</div> ' +
+    '<div id="neo-flipHAllLayers" style="display:none;">' +
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 48 416 416" width="18" height="18" style="vertical-align:middle;margin-top:-2px" fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M71 135 200 255 71 375Z"/>' +
+    '<path d="M256 85V427"/>' +
+    '<path d="M440 135 312 255 440 375Z" fill="currentColor"/>' +
+    "</svg></div> " +
     '<div id="neo-right" style="display:none;">[右]</div> ' +
     "</div>" +
     '<div id="neo-painter">' +

@@ -200,6 +200,13 @@ Neo.setColors = function (colors) {};
  */
 Neo.setColor = function (color) {};
 
+/**
+ * 画像の左右反転
+ * @returns {void}
+ * @description Layer0 Layer1 を左右反転。画像の一部ではなく全体を反転する。
+ */
+Neo.flipHAllLayers = function () {};
+
 Neo.pExit = function () {};
 
 Neo.str_header = "";

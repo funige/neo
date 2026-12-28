@@ -902,6 +902,8 @@ export class Painter {
       if (key === "w") this.setToolByType(Painter.TOOLTYPE_BRUSH);
       //消しゴム
       if (key === "e") this.setToolByType(Painter.TOOLTYPE_ERASER);
+      //画像の左右反転
+      if (key === "h" && !e.repeat && !this.isMouseDown) Neo.flipHAllLayers();
       //全消し
       if (
         document.activeElement != this.inputText &&
@@ -1034,7 +1036,7 @@ export class Painter {
     // 右クリック時のカラーピッカーのガード
     if (this.isMouseDownRight) {
       this.isMouseDownRight = false;
-      if (e.target instanceof HTMLElement && !this.isWidget(e.target)) {
+      if (e.target instanceof Element && !this.isWidget(e.target)) {
         this.pickColor(this.mouseX, this.mouseY);
         return;
       }
@@ -1070,7 +1072,7 @@ export class Painter {
           this.sliderTool.target = Neo.sliders[Neo.SLIDERTYPE_SIZE].element;
           this.sliderTool.isAlt = true;
         }
-      } else if (e.target instanceof HTMLElement && this.isWidget(e.target)) {
+      } else if (e.target instanceof Element && this.isWidget(e.target)) {
         // UI操作時のツール切り替え（dummyToolへの差し替え）
         this.isMouseDown = false;
         this.pushTool(this.dummyTool);
@@ -3925,7 +3927,7 @@ export class Painter {
     //  ツール領域・ボタン類
     if (
       element.closest(
-        "#neo-tools, .NEO .buttonOn, .NEO .buttonOff, .NEO .inputText",
+        "#neo-tools, #neo-upper, .NEO .buttonOn, .NEO .buttonOff, .NEO .inputText",
       )
     ) {
       return true;
@@ -4398,6 +4400,26 @@ Neo.setColor = function (color) {
     //カラーチップに色をセット
     colorTip.setColor(color);
   }
+};
+
+/**
+ * 画像の左右反転
+ * @returns {void}
+ * @description Layer0 Layer1 を左右反転。画像の一部ではなく全体を反転する。
+ */
+Neo.flipHAllLayers = function () {
+  const oe = Neo.painter;
+  const w = oe.canvasWidth;
+  const h = oe.canvasHeight;
+
+  oe._pushUndo(); // アンドゥを一回分にまとめる
+  for (const layer of [0, 1]) {
+    if (layer === 1) oe._actionMgr.step(); // 動画のステップを分ける
+    const mark = layer === 1 ? ["paired"] : [];
+    oe._actionMgr.push("flipH", layer, 0, 0, w, h, ...mark); // 動画に記録
+    oe.flipH(layer, 0, 0, w, h); // ピクセルを反転
+  }
+  oe.updateDestCanvas(0, 0, w, h);
 };
 // デバッグ用: コンソールから状態を確認できるようにする
 /** @ts-ignore */
