@@ -76,6 +76,10 @@ Windows版Chrome149でテストし有効性を確認しました。
 しかしながら、もっとも確実な回避方法は、Chromeの設定でサイトを ｢常にアクティブにするサイト｣ 除外リストに追加する事です。  
 **デフォルトはfalse** です。
 
+- **&lt;PARAM NAME="neo_show_flipHAllLayers_button" VALUE="true">**   
+このフラグをtrueにすると、左右反転アイコンが表示されます。  
+**デフォルトはfalse** です。  
+
 - **&lt;PARAM NAME="neo_color_picker_id" value="neo-colorPicker">**   
 (id名、"neo-colorPicker"はあくまでも一例で、各自で自由に設定できます。)    
 PaintBBS NEO更新。外部の`<input type="color">`を使用して描画色を設定できるようになりました。   
