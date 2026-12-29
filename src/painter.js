@@ -1,5 +1,5 @@
-"use strict";
 //@ts-check
+"use strict";
 import { Neo } from "./neo.js";
 import { updateUI } from "./container";
 import { submit } from "./container.js";
@@ -464,7 +464,7 @@ export class Painter {
     this.securityTimer = Date.now();
     this.securityCount = 0;
 
-    for (var i = 0; i < 2; i++) {
+    for (let i = 0; i < 2; i++) {
       this.canvas[i] = document.createElement("canvas");
       this.canvas[i].width = width;
       this.canvas[i].height = height;
@@ -497,7 +497,7 @@ export class Painter {
     this.tempCanvas.style.position = "absolute";
     // this.tempCanvas.enabled = false;
 
-    var array = this.container?.querySelectorAll("canvas");
+    const array = this.container?.querySelectorAll("canvas");
     if (array && array.length > 0) {
       this.destCanvas = array[0];
     } else {
@@ -634,15 +634,15 @@ export class Painter {
   }
 
   _initRoundData() {
-    for (var r = 1; r <= 30; r++) {
+    for (let r = 1; r <= 30; r++) {
       this._roundData[r] = new Uint8Array(r * r);
-      var mask = this._roundData[r];
-      var d = Math.floor(r / 2.0);
-      var index = 0;
-      for (var x = 0; x < r; x++) {
-        for (var y = 0; y < r; y++) {
-          var xx = x + 0.5 - r / 2.0;
-          var yy = y + 0.5 - r / 2.0;
+      const mask = this._roundData[r];
+      const d = Math.floor(r / 2.0);
+      let index = 0;
+      for (let x = 0; x < r; x++) {
+        for (let y = 0; y < r; y++) {
+          const xx = x + 0.5 - r / 2.0;
+          const yy = y + 0.5 - r / 2.0;
           mask[index++] = xx * xx + yy * yy <= (r * r) / 4 ? 1 : 0;
         }
       }
@@ -663,11 +663,11 @@ export class Painter {
   }
 
   _initToneData() {
-    var pattern = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    const pattern = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
-    for (var i = 0; i < 16; i++) {
+    for (let i = 0; i < 16; i++) {
       this._toneData[i] = new Array(16);
-      for (var j = 0; j < 16; j++) {
+      for (let j = 0; j < 16; j++) {
         this._toneData[i][j] = i >= pattern[j] ? 1 : 0;
       }
     }
@@ -682,11 +682,12 @@ export class Painter {
    * @returns {Array<number>} 対応するハーフトーンパターン
    */
   getToneData(alpha) {
-    var alphaTable = [
+    const alphaTable = [
       23, 47, 69, 92, 114, 114, 114, 138, 161, 184, 184, 207, 230, 230, 253,
     ];
 
-    for (var i = 0; i < alphaTable.length; i++) {
+    let i;
+    for (i = 0; i < alphaTable.length; i++) {
       if (alpha < alphaTable[i]) {
         return this._toneData[i];
       }
@@ -698,7 +699,7 @@ export class Painter {
    * テキスト入力
    */
   _initInputText() {
-    var text = document.getElementById("neo-inputText");
+    let text = document.getElementById("neo-inputText");
     if (!text) {
       text = document.createElement("div");
     }
@@ -852,7 +853,7 @@ export class Painter {
     this.isShiftDown = e.shiftKey;
     this.isCtrlDown = e.ctrlKey;
     this.isAltDown = e.altKey;
-    var key = e.key ? e.key.toLowerCase() : null;
+    const key = e.key ? e.key.toLowerCase() : null;
     if (key === " ") this.isSpaceDown = true;
 
     /**
@@ -1001,7 +1002,7 @@ export class Painter {
     this.prevMouseX = this.mouseX;
     this.prevMouseY = this.mouseY;
     this.securityCount++;
-    let autosaveCount = this.securityCount;
+    const autosaveCount = this.securityCount;
     if (autosaveCount % 10 === 0 && this.isDirty()) {
       this.saveSession(); //10ストロークごとに自動バックアップ
     }
@@ -1104,15 +1105,6 @@ export class Painter {
     }
 
     this._updateMousePosition(e);
-
-    //  if (e.changedTouches) {
-    //      for (var i = 0; i < e.changedTouches.length; i++) {
-    //          var touch = e.changedTouches[i];
-    //          if (touch.identifier == this.touchModifier) {
-    //              this.touchModifier = null;
-    //          }
-    //      }
-    //  }
   }
   /**
    * @param {PointerEvent|TouchEvent} e
@@ -1152,17 +1144,8 @@ export class Painter {
     if (e instanceof MouseEvent && e.clientX !== undefined) {
       return { x: e.clientX, y: e.clientY, e: e.type };
     } else if (e instanceof TouchEvent) {
-      var touch = e.changedTouches[0];
+      const touch = e.changedTouches[0];
       return { x: touch.clientX, y: touch.clientY, e: e.type };
-
-      //      for (var i = 0; i < e.changedTouches.length; i++) {
-      //          var touch = e.changedTouches[i];
-      //          if (!this.touchModifier || this.touchModifier != touch.identifier) {
-      //              return {x: touch.clientX, y: touch.clientY, e: e.type};
-      //          }
-      //      }
-      //      console.log("getPosition error");
-      //      return {x:0, y:0};
     } else {
       console.warn("Unknown event:", e.type);
       return { x: 0, y: 0, e: e.type || "unknown" };
@@ -1229,13 +1212,11 @@ export class Painter {
    * @param {MouseEvent|TouchEvent} e
    */
   _updateMousePosition(e) {
-    var rect = this.destCanvas.getBoundingClientRect();
-    //  var x = (e.clientX !== undefined) ? e.clientX : e.touches[0].clientX;
-    //  var y = (e.clientY !== undefined) ? e.clientY : e.touches[0].clientY;
-    var pos = this.getPosition(e);
+    const rect = this.destCanvas.getBoundingClientRect();
+    const pos = this.getPosition(e);
 
-    var x = pos.x;
-    var y = pos.y;
+    const x = pos.x;
+    const y = pos.y;
 
     if (this.zoom <= 0) this.zoom = 1; //なぜか0になることがあるので
 
@@ -1271,7 +1252,7 @@ export class Painter {
  */
 
   undo() {
-    var undoItem = this._undoMgr.popUndo();
+    const undoItem = this._undoMgr.popUndo();
 
     if (undoItem && undoItem.data.length > 0) {
       this._pushRedo();
@@ -1289,7 +1270,7 @@ export class Painter {
   }
 
   redo() {
-    var undoItem = this._undoMgr.popRedo();
+    const undoItem = this._undoMgr.popRedo();
 
     if (undoItem && undoItem.data.length > 0) {
       this._actionMgr.forward();
@@ -1389,8 +1370,8 @@ export class Painter {
 
     const container = document.getElementById("neo-container");
     if (!container) return;
-    var width = this.canvasWidth * this.zoom;
-    var height = this.canvasHeight * this.zoom;
+    let width = this.canvasWidth * this.zoom;
+    let height = this.canvasHeight * this.zoom;
 
     if (width > container.clientWidth - 100)
       width = container.clientWidth - 100;
@@ -1418,10 +1399,10 @@ export class Painter {
    * @param {number} y - 視点の中心Y座標
    */
   setZoomPosition(x, y) {
-    var minx = (this.destCanvas.width / this.zoom) * 0.5;
-    var maxx = this.canvasWidth - minx;
-    var miny = (this.destCanvas.height / this.zoom) * 0.5;
-    var maxy = this.canvasHeight - miny;
+    const minx = (this.destCanvas.width / this.zoom) * 0.5;
+    const maxx = this.canvasWidth - minx;
+    const miny = (this.destCanvas.height / this.zoom) * 0.5;
+    const maxy = this.canvasHeight - miny;
 
     // Math.roundでで丸めない。
     // 拡大時にキャンバスの端で円カーソルのグリッチが発生するため
@@ -1458,7 +1439,7 @@ export class Painter {
   submit(baseURL) {
     if (Neo.isAnimation) {
       // neo_save_layers
-      var items = this._actionMgr._items;
+      const items = this._actionMgr._items;
       if (
         (items.length > 0 && items[items.length - 1][0] != "restore") ||
         items.length < 1
@@ -1468,8 +1449,8 @@ export class Painter {
       }
     }
 
-    var thumbnail = null;
-    var thumbnail2 = null;
+    let thumbnail = null;
+    let thumbnail2 = null;
 
     if (Neo.config.thumbnail_type == "animation" || this.useThumbnail()) {
       thumbnail = this.getThumbnail(Neo.config.thumbnail_type || "png");
@@ -1495,8 +1476,8 @@ export class Painter {
   }
 
   useThumbnail() {
-    var thumbnailWidth = this.getThumbnailWidth();
-    var thumbnailHeight = this.getThumbnailHeight();
+    const thumbnailWidth = this.getThumbnailWidth();
+    const thumbnailHeight = this.getThumbnailHeight();
     if (thumbnailWidth && thumbnailHeight) {
       if (
         thumbnailWidth < this.canvasWidth ||
@@ -1518,7 +1499,7 @@ export class Painter {
    * @returns {Blob} 変換後のBlobオブジェクト（type: image/png）
    */
   dataURLtoBlob(dataURL) {
-    var byteString;
+    let byteString;
     if (dataURL.split(",")[0].indexOf("base64") >= 0) {
       byteString = atob(dataURL.split(",")[1]);
     } else {
@@ -1526,8 +1507,8 @@ export class Painter {
     }
 
     // write the bytes of the string to a typed array
-    var ia = new Uint8Array(byteString.length);
-    for (var i = 0; i < byteString.length; i++) {
+    const ia = new Uint8Array(byteString.length);
+    for (let i = 0; i < byteString.length; i++) {
       ia[i] = byteString.charCodeAt(i);
     }
     return new Blob([ia], { type: "image/png" });
@@ -1552,7 +1533,7 @@ export class Painter {
     const pngCanvas = document.createElement("canvas");
     pngCanvas.width = width;
     pngCanvas.height = height;
-    var pngCanvasCtx = pngCanvas.getContext("2d", {
+    const pngCanvasCtx = pngCanvas.getContext("2d", {
       willReadFrequently: true,
     });
     if (!pngCanvasCtx) {
@@ -1600,14 +1581,14 @@ export class Painter {
    */
   getPNG() {
     // レイヤーを統合した画像を取得
-    var image = this.getImage();
+    const image = this.getImage();
     if (!image) {
       console.error("Failed to export image.");
       return null;
     }
 
     // CanvasをBase64エンコードされたデータURL形式に変換
-    var dataURL = image.toDataURL("image/png");
+    const dataURL = image.toDataURL("image/png");
 
     // 文字列データをバイナリ（Blob）に変換して返す
     return this.dataURLtoBlob(dataURL);
@@ -1646,7 +1627,7 @@ export class Painter {
         console.error("Failed to export image.");
         return null;
       }
-      var dataURL = image.toDataURL("image/" + type);
+      const dataURL = image.toDataURL("image/" + type);
       return this.dataURLtoBlob(dataURL);
     } else {
       //動画データの中身が空の時は動画ファイルを作成しない
@@ -1658,9 +1639,9 @@ export class Painter {
       const data = new Uint8Array(new ArrayBuffer(compressed.byteLength));
       data.set(compressed);
 
-      var magic = "NEO ";
-      var w = this.canvasWidth;
-      var h = this.canvasHeight;
+      const magic = "NEO ";
+      const w = this.canvasWidth;
+      const h = this.canvasHeight;
 
       return new Blob([
         magic,
@@ -1678,7 +1659,7 @@ export class Painter {
    */
 
   getThumbnailWidth() {
-    var width = Neo.config.thumbnail_width;
+    const width = Neo.config.thumbnail_width;
     if (width) {
       if (width.match(/%$/)) {
         return Math.floor(this.canvasWidth * (parseInt(width) / 100.0));
@@ -1694,7 +1675,7 @@ export class Painter {
    * @returns {Number}
    */
   getThumbnailHeight() {
-    var height = Neo.config.thumbnail_height;
+    const height = Neo.config.thumbnail_height;
     if (height) {
       if (height.match(/%$/)) {
         return Math.floor(this.canvasHeight * (parseInt(height) / 100.0));
@@ -1742,16 +1723,16 @@ export class Painter {
     x = Math.floor(x);
     y = Math.floor(y);
 
-    var canvasWidth = this.canvasWidth;
-    var canvasHeight = this.canvasHeight;
-    var updateAll =
+    const canvasWidth = this.canvasWidth;
+    const canvasHeight = this.canvasHeight;
+    const updateAll =
       x === 0 && y === 0 && width === canvasWidth && height === canvasHeight;
     if (x + width > canvasWidth) width = canvasWidth - x;
     if (y + height > canvasHeight) height = canvasHeight - y;
     if (x < 0) x = 0;
     if (y < 0) y = 0;
     if (width <= 0 || height <= 0) return;
-    var ctx = this.destCanvasCtx;
+    const ctx = this.destCanvasCtx;
     ctx.save();
     ctx.fillStyle = "#ffffff";
     ctx.globalAlpha = 1.0;
@@ -2102,7 +2083,7 @@ export class Painter {
     let r0 = buf8[index + 0];
     let g0 = buf8[index + 1];
     let b0 = buf8[index + 2];
-    let a0 = buf8[index + 3];
+    const a0 = buf8[index + 3];
 
     if (a0 == 0) {
       r0 = 0xff;
@@ -2235,10 +2216,10 @@ export class Painter {
     for (let i = 0; i < d; i++) {
       for (let j = 0; j < d; j++) {
         if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-          let r0 = buf8[index + 0];
-          let g0 = buf8[index + 1];
-          let b0 = buf8[index + 2];
-          let a0 = buf8[index + 3] / 255.0;
+          const r0 = buf8[index + 0];
+          const g0 = buf8[index + 1];
+          const b0 = buf8[index + 2];
+          const a0 = buf8[index + 3] / 255.0;
 
           let a = a0 + a1 - a0 * a1;
           let r = r0,
@@ -2282,7 +2263,7 @@ export class Painter {
    */
   setBrushPoint(buf8, width, x, y) {
     const d = this._currentWidth;
-    let r0 = Math.floor(d / 2);
+    const r0 = Math.floor(d / 2);
     x -= r0;
     y -= r0;
 
@@ -2300,10 +2281,10 @@ export class Painter {
     for (let i = 0; i < d; i++) {
       for (let j = 0; j < d; j++) {
         if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-          let r0 = buf8[index + 0];
-          let g0 = buf8[index + 1];
-          let b0 = buf8[index + 2];
-          let a0 = buf8[index + 3] / 255.0;
+          const r0 = buf8[index + 0];
+          const g0 = buf8[index + 1];
+          const b0 = buf8[index + 2];
+          const a0 = buf8[index + 3] / 255.0;
 
           let a = a0 + a1 - a0 * a1;
           let r = r0,
@@ -2407,7 +2388,7 @@ export class Painter {
     for (let i = 0; i < d; i++) {
       for (let j = 0; j < d; j++) {
         if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-          let k = (buf8[index + 3] / 255.0) * (1.0 - a / 255.0);
+          const k = (buf8[index + 3] / 255.0) * (1.0 - a / 255.0);
 
           buf8[index + 3] -= a / ((d * (255.0 - a)) / 255.0);
         }
@@ -2439,19 +2420,17 @@ export class Painter {
     let shapeIndex = 0;
     const height = buf8.length / (width * 4);
 
-    //  var a1 = this.getAlpha(Painter.ALPHATYPE_BRUSH);
-    //  var a1 = this.alpha / 12;
     const a1 = this._currentColor[3] / 255.0 / 12;
     if (a1 == 0) return;
-    let blur = a1;
+    const blur = a1;
 
-    let tmp = new Uint8ClampedArray(buf8.length);
+    const tmp = new Uint8ClampedArray(buf8.length);
     for (let i = 0; i < buf8.length; i++) {
       tmp[i] = buf8[i];
     }
 
-    let left = x0 - x - r0;
-    let top = y0 - y - r0;
+    const left = x0 - x - r0;
+    const top = y0 - y - r0;
 
     let xstart = 0,
       xend = d;
@@ -2513,10 +2492,10 @@ export class Painter {
     for (let i = 0; i < d; i++) {
       for (let j = 0; j < d; j++) {
         if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-          let r0 = buf8[index + 0];
-          let g0 = buf8[index + 1];
-          let b0 = buf8[index + 2];
-          let a0 = buf8[index + 3] / 255.0;
+          const r0 = buf8[index + 0];
+          const g0 = buf8[index + 1];
+          const b0 = buf8[index + 2];
+          const a0 = buf8[index + 3] / 255.0;
 
           if (a1 != 255.0) {
             r1 = (r0 * 255) / (255 - a1);
@@ -2578,10 +2557,10 @@ export class Painter {
     for (let i = 0; i < d; i++) {
       for (let j = 0; j < d; j++) {
         if (shape[shapeIndex++] && !this.isMasked(buf8, index)) {
-          let r0 = buf8[index + 0];
-          let g0 = buf8[index + 1];
-          let b0 = buf8[index + 2];
-          let a0 = buf8[index + 3] / 255.0;
+          const r0 = buf8[index + 0];
+          const g0 = buf8[index + 1];
+          const b0 = buf8[index + 2];
+          const a0 = buf8[index + 3] / 255.0;
 
           if (a1 != 255.0) {
             r1 = 255 - ((255 - r0) * 255) / (255 - a1);
@@ -2598,7 +2577,7 @@ export class Painter {
           const b = Math.floor(b1);
           let a = a0;
 
-          let tmp = a * 255;
+          const tmp = a * 255;
           a = Math.ceil(tmp);
 
           buf8[index + 0] = r;
@@ -2623,7 +2602,7 @@ export class Painter {
    * @returns {void}
    */
   xorPixel(buf32, bufWidth, x, y, c) {
-    let index = y * bufWidth + x;
+    const index = y * bufWidth + x;
     if (!c) c = 0xffffff;
     buf32[index] ^= c;
   }
@@ -2725,8 +2704,8 @@ export class Painter {
         }
 
         for (let i = 0; i < n; i++) {
-          let t = (i * 1.0) / n;
-          let p = ref.getBezierPoint(t, x0, y0, x1, y1, x2, y2, x3, y3);
+          const t = (i * 1.0) / n;
+          const p = ref.getBezierPoint(t, x0, y0, x1, y1, x2, y2, x3, y3);
 
           p[0] = Math.round(p[0]);
           p[1] = Math.round(p[1]);
@@ -2873,7 +2852,7 @@ export class Painter {
       }
 
       if (x0 === x1 && y0 === y1) break;
-      let e2 = err;
+      const e2 = err;
       if (e2 > -dx) {
         err -= dy;
         x0 += sx;
@@ -2967,9 +2946,9 @@ export class Painter {
     height = Math.round(height);
     if (width == 0 || height == 0) return;
 
-    let imageData = ctx.getImageData(x, y, width, height);
-    let buf32 = new Uint32Array(imageData.data.buffer);
-    let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+    const imageData = ctx.getImageData(x, y, width, height);
+    const buf32 = new Uint32Array(imageData.data.buffer);
+    const buf8 = new Uint8ClampedArray(imageData.data.buffer);
     let index = 0;
     if (!c) c = 0xffffff;
 
@@ -3026,9 +3005,9 @@ export class Painter {
     if (width == 0 || height == 0) return;
     if (!c) c = 0xffffff;
 
-    let imageData = ctx.getImageData(x, y, width, height);
-    let buf32 = new Uint32Array(imageData.data.buffer);
-    let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+    const imageData = ctx.getImageData(x, y, width, height);
+    const buf32 = new Uint32Array(imageData.data.buffer);
+    const buf8 = new Uint8ClampedArray(imageData.data.buffer);
 
     let a = width - 1,
       b = height - 1,
@@ -3139,7 +3118,7 @@ export class Painter {
       }
 
       if (x0 === x1 && y0 === y1) break;
-      let e2 = err;
+      const e2 = err;
       if (e2 > -dx) {
         err -= dy;
         x0 += sx;
@@ -3216,10 +3195,10 @@ export class Painter {
 
     const half = Math.floor(width / 2);
     for (let j = 0; j < height; j++) {
-      let index = j * width;
-      let index2 = index + (width - 1);
+      const index = j * width;
+      const index2 = index + (width - 1);
       for (let i = 0; i < half; i++) {
-        let value = buf32[index + i];
+        const value = buf32[index + i];
         buf32[index + i] = buf32[index2 - i];
         buf32[index2 - i] = value;
       }
@@ -3250,10 +3229,10 @@ export class Painter {
 
     const half = Math.floor(height / 2);
     for (let j = 0; j < half; j++) {
-      let index = j * width;
-      let index2 = (height - 1 - j) * width;
+      const index = j * width;
+      const index2 = (height - 1 - j) * width;
       for (let i = 0; i < width; i++) {
-        let value = buf32[index + i];
+        const value = buf32[index + i];
         buf32[index + i] = buf32[index2 + i];
         buf32[index2 + i] = value;
       }
@@ -3272,7 +3251,6 @@ export class Painter {
    * @returns {void}
    */
   merge(layer, x, y, width, height) {
-    // var ctx = this.canvasCtx[layer];
     x = Math.round(x);
     y = Math.round(y);
     width = Math.round(width);
@@ -3281,9 +3259,9 @@ export class Painter {
     let g = 0x00;
     let b = 0x00;
 
-    let imageData = [];
-    let buf32 = [];
-    let buf8 = [];
+    const imageData = [];
+    const buf32 = [];
+    const buf8 = [];
     for (let i = 0; i < 2; i++) {
       imageData[i] = this.canvasCtx[i].getImageData(x, y, width, height);
       buf32[i] = new Uint32Array(imageData[i].data.buffer);
@@ -3337,15 +3315,15 @@ export class Painter {
    * @returns {void}
    */
   blurRect(layer, x, y, width, height) {
-    var ctx = this.canvasCtx[layer];
+    const ctx = this.canvasCtx[layer];
     x = Math.round(x);
     y = Math.round(y);
     width = Math.round(width);
     height = Math.round(height);
 
-    let imageData = ctx.getImageData(x, y, width, height);
-    let buf32 = new Uint32Array(imageData.data.buffer);
-    let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+    const imageData = ctx.getImageData(x, y, width, height);
+    const buf32 = new Uint32Array(imageData.data.buffer);
+    const buf8 = new Uint8ClampedArray(imageData.data.buffer);
 
     const tmp = new Uint8ClampedArray(buf8.length);
     for (let i = 0; i < buf8.length; i++) tmp[i] = buf8[i];
@@ -3356,7 +3334,7 @@ export class Painter {
 
     for (let j = 0; j < height; j++) {
       for (let i = 0; i < width; i++) {
-        let rgba = [0, 0, 0, 0, 0];
+        const rgba = [0, 0, 0, 0, 0];
 
         this.addBlur(tmp, index, 1.0 - blur * 4, rgba);
 
@@ -3427,7 +3405,7 @@ export class Painter {
     x = Math.floor(x);
     y = Math.floor(y);
     if (x >= 0 && x < this.canvasWidth && y >= 0 && y < this.canvasHeight) {
-      for (var i = 0; i < 2; i++) {
+      for (let i = 0; i < 2; i++) {
         if (this.visible[i]) {
           const ctx = this.canvasCtx[i];
           const imageData = ctx.getImageData(x, y, 1, 1);
@@ -3476,8 +3454,8 @@ export class Painter {
    * @returns {void}
    */
   fillHorizontalLine(buf32, x0, x1, y, color) {
-    var index = y * this.canvasWidth + x0;
-    for (var x = x0; x <= x1; x++) {
+    let index = y * this.canvasWidth + x0;
+    for (let x = x0; x <= x1; x++) {
       buf32[index++] = color;
     }
   }
@@ -3492,8 +3470,7 @@ export class Painter {
    * @param {Array<{x: number, y: number}>} stack - 塗りつぶし候補座標を保持するスタック。
    */
   scanLine(x0, x1, y, baseColor, buf32, stack) {
-    // var width = this.canvasWidth;
-    for (var x = x0; x <= x1; x++) {
+    for (let x = x0; x <= x1; x++) {
       stack.push({ x: x, y: y });
     }
   }
@@ -3508,7 +3485,7 @@ export class Painter {
   doFloodFill(layer, x, y, fillColor) {
     x = Math.round(x);
     y = Math.round(y);
-    var ctx = this.canvasCtx[layer];
+    const ctx = this.canvasCtx[layer];
 
     if (x < 0 || x >= this.canvasWidth || y < 0 || y >= this.canvasHeight) {
       return;
@@ -3525,14 +3502,14 @@ export class Painter {
     const width = imageData.width;
     const stack = [{ x: x, y: y }];
 
-    var baseColor = buf32[y * width + x];
+    const baseColor = buf32[y * width + x];
 
     if ((baseColor & 0xff000000) == 0 || baseColor != fillColor) {
       while (stack.length > 0) {
         if (stack.length > 1000000) {
           break;
         }
-        var point = stack.pop();
+        const point = stack.pop();
         if (!point) {
           break;
         }
@@ -3582,15 +3559,15 @@ export class Painter {
     const buf32 = new Uint32Array(imageData.data.buffer);
     // let buf8 = new Uint8ClampedArray(imageData.data.buffer);
     this.temp = new Uint32Array(buf32.length);
-    for (var i = 0; i < buf32.length; i++) {
+    for (let i = 0; i < buf32.length; i++) {
       this.temp[i] = buf32[i];
     }
 
     //tempCanvasに乗せる画像を作る
     const tempImageData = this.tempCanvasCtx.getImageData(x, y, width, height);
     const tempBuf32 = new Uint32Array(tempImageData.data.buffer);
-    let tempBuf8 = new Uint8ClampedArray(tempImageData.data.buffer);
-    for (var i = 0; i < tempBuf32.length; i++) {
+    const tempBuf8 = new Uint8ClampedArray(tempImageData.data.buffer);
+    for (let i = 0; i < tempBuf32.length; i++) {
       if (this.temp[i] >> 24) {
         tempBuf32[i] = this.temp[i] | 0xff000000;
       } else {
@@ -3614,15 +3591,15 @@ export class Painter {
    * @returns {void}
    */
   paste(layer, x, y, width, height, dx, dy) {
-    var ctx = this.canvasCtx[layer];
+    const ctx = this.canvasCtx[layer];
     //  console.log(this.tempX, this.tempY);
 
-    var imageData = ctx.getImageData(x + dx, y + dy, width, height);
-    var buf32 = new Uint32Array(imageData.data.buffer);
-    var buf8 = new Uint8ClampedArray(imageData.data.buffer);
+    const imageData = ctx.getImageData(x + dx, y + dy, width, height);
+    const buf32 = new Uint32Array(imageData.data.buffer);
+    const buf8 = new Uint8ClampedArray(imageData.data.buffer);
 
     if (this.temp) {
-      for (var i = 0; i < buf32.length; i++) {
+      for (let i = 0; i < buf32.length; i++) {
         buf32[i] = this.temp[i];
       }
       imageData.data.set(buf8);
@@ -3651,13 +3628,13 @@ export class Painter {
    * により無効化できる。
    */
   turn(layer, x, y, width, height, disableGlitch) {
-    var ctx = this.canvasCtx[layer];
+    const ctx = this.canvasCtx[layer];
 
     // 傾けツールのバグを再現するため一番上のラインで対象領域を埋める
-    var imageData = ctx.getImageData(x, y, width, height);
-    var buf32 = new Uint32Array(imageData.data.buffer);
-    var buf8 = new Uint8ClampedArray(imageData.data.buffer);
-    var temp = new Uint32Array(buf32.length);
+    let imageData = ctx.getImageData(x, y, width, height);
+    let buf32 = new Uint32Array(imageData.data.buffer);
+    let buf8 = new Uint8ClampedArray(imageData.data.buffer);
+    const temp = new Uint32Array(buf32.length);
 
     // 設定によって「塗りつぶし関数」を切り替える
     let fillPixel;
@@ -3680,9 +3657,9 @@ export class Painter {
       };
     }
 
-    var index = 0;
-    for (var j = 0; j < height; j++) {
-      for (var i = 0; i < width; i++) {
+    let index = 0;
+    for (let j = 0; j < height; j++) {
+      for (let i = 0; i < width; i++) {
         temp[index] = buf32[index];
         if (index >= width) {
           buf32[index] = fillPixel(index);
@@ -3699,8 +3676,8 @@ export class Painter {
     buf8 = new Uint8ClampedArray(imageData.data.buffer);
 
     index = 0;
-    for (var j = height - 1; j >= 0; j--) {
-      for (var i = 0; i < width; i++) {
+    for (let j = height - 1; j >= 0; j--) {
+      for (let i = 0; i < width; i++) {
         buf32[i * height + j] = temp[index++];
       }
     }
@@ -3747,15 +3724,15 @@ export class Painter {
     // const buf32 = new Uint32Array(imageData.data.buffer);
     const buf8 = new Uint8ClampedArray(imageData.data.buffer);
 
-    var index = 0;
+    let index = 0;
 
-    var r1 = this._currentColor[0];
-    var g1 = this._currentColor[1];
-    var b1 = this._currentColor[2];
-    var a1 = this.getAlpha(Painter.ALPHATYPE_FILL);
+    const r1 = this._currentColor[0];
+    const g1 = this._currentColor[1];
+    const b1 = this._currentColor[2];
+    const a1 = this.getAlpha(Painter.ALPHATYPE_FILL);
 
-    for (var j = 0; j < height; j++) {
-      for (var i = 0; i < width; i++) {
+    for (let j = 0; j < height; j++) {
+      for (let i = 0; i < width; i++) {
         if (maskFunc && maskFunc.call(this, i, j, width, height)) {
           //なぜか加算逆加算は適用されない
           if (
@@ -3767,12 +3744,12 @@ export class Painter {
             const b0 = buf8[index + 2];
             const a0 = buf8[index + 3] / 255.0;
 
-            var a = a0 + a1 - a0 * a1;
+            let a = a0 + a1 - a0 * a1;
 
             if (a > 0) {
               //不透明なピクセルの場合
-              var a1x = a1;
-              var ax = 1 + a0 * (1 - a1x);
+              const a1x = a1;
+              const ax = 1 + a0 * (1 - a1x);
 
               let r = (r1 + r0 * a0 * (1 - a1x)) / ax;
               let g = (g1 + g0 * a0 * (1 - a1x)) / ax;
@@ -3782,7 +3759,7 @@ export class Painter {
               g = g1 > g0 ? Math.ceil(g) : Math.floor(g);
               b = b1 > b0 ? Math.ceil(b) : Math.floor(b);
 
-              var tmp = a * 255;
+              const tmp = a * 255;
               a = Math.ceil(tmp);
 
               buf8[index + 0] = r;
@@ -3819,8 +3796,7 @@ export class Painter {
    * @returns {boolean} 外周の線幅内であれば true
    */
   rectMask(x, y, width, height) {
-    var d = this._currentWidth;
-    //  var d = this.lineWidth;
+    const d = this._currentWidth;
     return x < d || x > width - 1 - d || y < d || y > height - 1 - d
       ? true
       : false;
@@ -3836,8 +3812,8 @@ export class Painter {
    * @returns {boolean} 楕円内部の時に true
    */
   ellipseFillMask(x, y, width, height) {
-    var cx = (width - 1) / 2.0;
-    var cy = (height - 1) / 2.0;
+    const cx = (width - 1) / 2.0;
+    const cy = (height - 1) / 2.0;
     x = (x - cx) / (cx + 1);
     y = (y - cy) / (cy + 1);
 
@@ -3854,15 +3830,14 @@ export class Painter {
    * @returns {boolean} 輪郭内であれば true
    */
   ellipseMask(x, y, width, height) {
-    var d = this._currentWidth;
-    //  var d = this.lineWidth;
-    var cx = (width - 1) / 2.0;
-    var cy = (height - 1) / 2.0;
+    const d = this._currentWidth;
+    const cx = (width - 1) / 2.0;
+    const cy = (height - 1) / 2.0;
 
     if (cx <= d || cy <= d) return this.ellipseFillMask(x, y, width, height);
 
-    var x2 = (x - cx) / (cx - d + 1);
-    var y2 = (y - cy) / (cy - d + 1);
+    const x2 = (x - cx) / (cx - d + 1);
+    const y2 = (y - cy) / (cy - d + 1);
 
     x = (x - cx) / (cx + 1);
     y = (y - cy) / (cy + 1);
@@ -3896,9 +3871,9 @@ export class Painter {
     }
 
     // マウス座標（描画先キャンバス座標）を計算
-    var x =
+    let x =
       (mx - this.zoomX + (this.destCanvas.width * 0.5) / this.zoom) * this.zoom;
-    var y =
+    let y =
       (my - this.zoomY + (this.destCanvas.height * 0.5) / this.zoom) *
       this.zoom;
 
@@ -3977,7 +3952,7 @@ export class Painter {
    */
   loadImage(filename) {
     console.log("loadImage " + filename);
-    var img = new Image();
+    const img = new Image();
     const ref = this;
     img.onload = function () {
       ref.canvasCtx[0].drawImage(img, 0, 0);
@@ -4104,8 +4079,8 @@ export class Painter {
     if (string.length <= 0) return;
 
     //描画位置がずれるので適当に調整
-    var offset = parseInt(fontSize, 10);
-    var ctx = this.tempCanvasCtx;
+    const offset = parseInt(fontSize, 10);
+    let ctx = this.tempCanvasCtx;
     ctx.clearRect(0, 0, this.canvasWidth, this.canvasHeight);
     ctx.save();
     ctx.translate(x, y);
@@ -4131,7 +4106,7 @@ export class Painter {
     const buf8 = new Uint8ClampedArray(imageData.data.buffer);
     const length = this.canvasWidth * this.canvasHeight;
     let index = 0;
-    for (var i = 0; i < length; i++) {
+    for (let i = 0; i < length; i++) {
       if (buf8[index + 3] >= 0x60) {
         buf8[index + 0] = r;
         buf8[index + 1] = g;
@@ -4263,18 +4238,18 @@ export class Painter {
    * @returns {void}
    */
   onspeed() {
-    var mgr = this._actionMgr;
-    var mode = mgr.speedMode();
+    const mgr = this._actionMgr;
+    const mode = mgr.speedMode();
     Neo.speed = mgr._speedTable[(mode + 1) % 4];
   }
   /**
    * @param {number[]} item
    */
   setCurrent(item) {
-    var color = this._currentColor;
-    var mask = this._currentMask;
-    var width = this._currentWidth;
-    var type = this._currentMaskType;
+    const color = this._currentColor;
+    const mask = this._currentMask;
+    const width = this._currentWidth;
+    const type = this._currentMaskType;
 
     item.push(color[0], color[1], color[2], color[3]);
     item.push(mask[0], mask[1], mask[2]);

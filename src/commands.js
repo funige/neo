@@ -1,5 +1,5 @@
-"use strict";
 //@ts-check
+"use strict";
 import { Neo } from "./neo.js";
 import { updateWindow } from "./container.js";
 import { Painter } from "./painter.js";
@@ -165,7 +165,7 @@ export class Commands {
       }
       execute() {
         //基準ディレクトリパス（URL形式、末尾は "/"）
-        var baseURL = location.href.replace(/[^/]*$/, "");
+        const baseURL = location.href.replace(/[^/]*$/, "");
         this.data.submit(baseURL);
       }
     };
@@ -177,7 +177,7 @@ export class Commands {
         this.data = data;
       }
       execute() {
-        var url = "http://github.com/funige/neo/";
+        const url = "http://github.com/funige/neo/";
         if (
           confirm(
             translate(

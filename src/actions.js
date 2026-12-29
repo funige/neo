@@ -1,5 +1,5 @@
-"use strict";
 //@ts-check
+"use strict";
 import { Neo } from "./neo.js";
 import { getStyleSheet, addRule, multColor } from "./container.js";
 import { translate } from "./dictionary.js";
@@ -231,7 +231,7 @@ export class ActionManager {
     );
     painter.updateDestCanvas(0, 0, painter.canvasWidth, painter.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -264,7 +264,7 @@ export class ActionManager {
 
     painter.updateDestCanvas(0, 0, painter.canvasWidth, painter.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -279,7 +279,7 @@ export class ActionManager {
     if (typeof arguments[0] != "object") {
       this.push("eraseAll", layer);
     } else {
-      var item = arguments[0];
+      const item = arguments[0];
       layer = item[1];
     }
 
@@ -288,7 +288,7 @@ export class ActionManager {
     oe.canvasCtx[layer].clearRect(0, 0, oe.canvasWidth, oe.canvasHeight);
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
   /**
@@ -300,7 +300,7 @@ export class ActionManager {
   freeHand(x0, y0, lineType) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x0 = Number(x0);
@@ -315,13 +315,13 @@ export class ActionManager {
     } else if (!Neo.viewer || this._prevSpeed <= 0) {
       this.freeHandFast(arguments[0], arguments[1]);
     } else {
-      var item = arguments[0];
+      const item = arguments[0];
 
       const layer = item[1];
       const lineType = item[11];
       this.getCurrent(item);
 
-      var i = this._index;
+      let i = this._index;
       if (i == 0) {
         i = 12;
       } else {
@@ -343,7 +343,7 @@ export class ActionManager {
         oe.prevLine = null;
       }
 
-      var callback = arguments[1];
+      const callback = arguments[1];
       if (callback && typeof callback == "function") {
         callback(result);
       }
@@ -353,15 +353,15 @@ export class ActionManager {
   /**
    * 手書き線の描画アクション 高速
    * @param {number|Array<*>} x0 - 開始X座標、または一括描画するアクションデータ配列(item)
-   * @param {number|null} [y0] - 開始Y座標
-   * @param {number|null} [lineType] - 線の種類
+   * @param {number|Function} [y0] - 開始Y座標。x0が配列の場合は完了コールバック
+   * @param {number} [lineType] - 線の種類
    */
   freeHandFast(x0, y0, lineType) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
 
     if (typeof arguments[0] != "object") {
+      const layer = oe.current;
       x0 = Number(x0);
       y0 = Number(y0);
       lineType = Number(lineType);
@@ -374,17 +374,17 @@ export class ActionManager {
     } else {
       let x0, y0, x1, y1, lineType;
 
-      var item = arguments[0];
-      var length = item.length;
+      const item = arguments[0];
+      const length = item.length;
 
-      layer = item[1];
+      const layer = item[1];
       this.getCurrent(item);
 
       lineType = item[11];
       x0 = item[12];
       y0 = item[13];
 
-      for (var i = 14; i + 1 < length; i += 2) {
+      for (let i = 14; i + 1 < length; i += 2) {
         x1 = x0;
         y1 = y0;
         x0 = item[i + 0];
@@ -395,7 +395,7 @@ export class ActionManager {
       oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
     }
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -411,8 +411,8 @@ export class ActionManager {
     if (arguments.length > 1) {
       /** @type {Painter} */
       const oe = Neo.painter;
-      var layer = oe.current;
-      var head = this._items[this._head - 1];
+      const layer = oe.current;
+      const head = this._items[this._head - 1];
       if (head && head.length == 0) {
         this.push("freeHand", layer);
         this.pushCurrent();
@@ -421,8 +421,8 @@ export class ActionManager {
         head.push(x0, y0);
 
         // 記録漏れがないか確認
-        var x = head[head.length - 4];
-        var y = head[head.length - 3];
+        const x = head[head.length - 4];
+        const y = head[head.length - 3];
         if (
           x1 != head[head.length - 4] ||
           y1 != head[head.length - 3] ||
@@ -448,7 +448,7 @@ export class ActionManager {
   line(x0, y0, x1, y1, lineType) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
     if (typeof arguments[0] != "object") {
       x0 = Number(x0);
       y0 = Number(y0);
@@ -480,7 +480,7 @@ export class ActionManager {
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -499,8 +499,8 @@ export class ActionManager {
   bezier(x0, y0, x1, y1, x2, y2, x3, y3, lineType) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
-    var isReplay = true;
+    const layer = oe.current;
+    let isReplay = true;
 
     if (typeof arguments[0] != "object") {
       x0 = Number(x0);
@@ -559,7 +559,7 @@ export class ActionManager {
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -574,7 +574,7 @@ export class ActionManager {
   fill(x, y, width, height, type) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x = Number(x);
@@ -603,7 +603,7 @@ export class ActionManager {
 
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -617,7 +617,7 @@ export class ActionManager {
   flipH(x, y, width, height) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x = Number(x);
@@ -640,7 +640,7 @@ export class ActionManager {
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -654,7 +654,7 @@ export class ActionManager {
   flipV(x, y, width, height) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x = Number(x);
@@ -675,7 +675,7 @@ export class ActionManager {
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -689,7 +689,7 @@ export class ActionManager {
   merge(x, y, width, height) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x = Number(x);
@@ -710,7 +710,7 @@ export class ActionManager {
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -724,7 +724,7 @@ export class ActionManager {
   blurRect(x, y, width, height) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x = Number(x);
@@ -745,7 +745,7 @@ export class ActionManager {
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -759,7 +759,7 @@ export class ActionManager {
   eraseRect2(x, y, width, height) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x = Number(x);
@@ -784,7 +784,7 @@ export class ActionManager {
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -799,7 +799,7 @@ export class ActionManager {
   eraseRect(x, y, width, height) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x = Number(x);
@@ -820,7 +820,7 @@ export class ActionManager {
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -835,7 +835,7 @@ export class ActionManager {
   copy(x, y, width, height) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x = Number(x);
@@ -856,7 +856,7 @@ export class ActionManager {
     }
     //  oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight, true);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -872,7 +872,7 @@ export class ActionManager {
   paste(x, y, width, height, dx, dy) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x = Number(x);
@@ -898,7 +898,7 @@ export class ActionManager {
 
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -913,7 +913,7 @@ export class ActionManager {
   turn(x, y, width, height) {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       x = Number(x);
@@ -941,7 +941,7 @@ export class ActionManager {
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
@@ -962,7 +962,7 @@ export class ActionManager {
 
     /** @type {Painter} */
     const oe = Neo.painter;
-    var layer = oe.current;
+    const layer = oe.current;
 
     if (typeof arguments[0] != "object") {
       const numX = Number(x);
@@ -998,15 +998,15 @@ export class ActionManager {
     }
     oe.updateDestCanvas(0, 0, oe.canvasWidth, oe.canvasHeight);
 
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 
   restore() {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var width = oe.canvasWidth;
-    var height = oe.canvasHeight;
+    const width = oe.canvasWidth;
+    const height = oe.canvasHeight;
 
     if (typeof arguments[0] != "object") {
       this.push("restore");
@@ -1015,8 +1015,8 @@ export class ActionManager {
       const _img1 = oe.canvas[1].toDataURL("image/png");
       this.push(_img0, _img1);
     } else {
-      var item = arguments[0];
-      var callback = arguments[1];
+      const item = arguments[0];
+      const callback = arguments[1];
 
       const img0 = new Image();
       const img1 = new Image();
@@ -1039,7 +1039,7 @@ export class ActionManager {
   dummy() {
     /** @type {Painter} */
     const oe = Neo.painter;
-    var callback = arguments[1];
+    const callback = arguments[1];
     if (callback && typeof callback == "function") callback(true);
   }
 }
@@ -1051,11 +1051,11 @@ export class ActionManager {
 */
 /** @param {HTMLElement} applet */
 Neo.createViewer = function (applet) {
-  var neo = document.createElement("div");
+  const neo = document.createElement("div");
   neo.className = "NEO";
   neo.id = "NEO";
 
-  var html =
+  const html =
     '<div id="neo-pageView" style="margin:auto;">' +
     '<div id="neo-container" style="visibility:visible;" class="o">' +
     '<div id="neo-painter" style="background-color:white;">' +
@@ -1080,7 +1080,7 @@ Neo.createViewer = function (applet) {
     return translate(str);
   });
 
-  var parent = applet.parentNode;
+  const parent = applet.parentNode;
   parent?.appendChild(neo);
   parent?.insertBefore(neo, applet);
 
@@ -1092,7 +1092,7 @@ Neo.createViewer = function (applet) {
     const tmp = document.querySelectorAll(".NEO");
 
     if (tmp.length > 1) {
-      for (var i = 1; i < tmp.length; i++) {
+      for (let i = 1; i < tmp.length; i++) {
         tmp[i].style.display = "none";
       }
     }
@@ -1110,8 +1110,8 @@ Neo.createViewer = function (applet) {
 Neo.initViewer = function (pch) {
   const pageview = document.getElementById("neo-pageView");
   if (!pageview) return;
-  var pageWidth = Neo.config.applet_width;
-  var pageHeight = Neo.config.applet_height;
+  const pageWidth = Neo.config.applet_width;
+  const pageHeight = Neo.config.applet_height;
   pageview.style.width = pageWidth + "px";
   pageview.style.height = pageHeight + "px";
 
@@ -1128,10 +1128,10 @@ Neo.initViewer = function (pch) {
   Neo.container.style.backgroundColor = Neo.config.color_back;
   Neo.container.style.border = "0";
 
-  var dx = (pageWidth - Neo.config.width) / 2;
-  var dy = (pageHeight - Neo.config.height - 26) / 2;
+  const dx = (pageWidth - Neo.config.width) / 2;
+  const dy = (pageHeight - Neo.config.height - 26) / 2;
 
-  var painter = document.getElementById("neo-painter");
+  const painter = document.getElementById("neo-painter");
 
   const BAR_HEIGHT = 26;
   const MARGIN = 20;
@@ -1163,7 +1163,7 @@ Neo.initViewer = function (pch) {
     Neo.container.style.paddingTop = viewerWrapperOnTop ? "26px" : "";
   }
 
-  var viewerButtonsWrapper = document.getElementById(
+  const viewerButtonsWrapper = document.getElementById(
     "neo-viewerButtonsWrapper",
   );
   if (viewerButtonsWrapper) {
@@ -1217,9 +1217,9 @@ Neo.initViewer = function (pch) {
     function (e) {
       e.preventDefault();
       if (Neo.painter._actionMgr.isMouseDown) {
-        var zoom = Neo.painter.zoom;
-        var x = Neo.painter.zoomX - e.movementX / zoom;
-        var y = Neo.painter.zoomY - e.movementY / zoom;
+        const zoom = Neo.painter.zoom;
+        const x = Neo.painter.zoomX - e.movementX / zoom;
+        const y = Neo.painter.zoomY - e.movementY / zoom;
         Neo.painter.setZoomPosition(x, y);
       }
     },
@@ -1254,7 +1254,7 @@ Neo.initViewer = function (pch) {
  */
 Neo.startViewer = function () {
   if (Neo.applet) {
-    var name = Neo.applet.getAttribute("name") || "pch";
+    const name = Neo.applet.getAttribute("name") || "pch";
     if (!(/** @type {any} */ (document)[name]))
       /** @type {any} */ (document)[name] = Neo;
     if (Neo.applet.parentNode) {
@@ -1263,8 +1263,8 @@ Neo.startViewer = function () {
   }
 
   Neo.styleSheet = getStyleSheet();
-  var lightBack = multColor(Neo.config.color_back, 1.3);
-  var darkBack = multColor(Neo.config.color_back, 0.7);
+  const lightBack = multColor(Neo.config.color_back, 1.3);
+  const darkBack = multColor(Neo.config.color_back, 0.7);
 
   addRule(".NEO #neo-viewerButtons", "color", Neo.config.color_text);
   addRule(".NEO #neo-viewerButtons", "background-color", Neo.config.color_back);
@@ -1494,13 +1494,13 @@ Neo.decodePCH = function (rawdata) {
  * @returns {Array<string>} 修正済みの描画命令配列
  */
 const fixPCH = function (items) {
-  for (var i = 0; i < items.length; i++) {
-    var item = items[i];
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
 
-    var index = item.indexOf("eraseAll");
+    const index = item.indexOf("eraseAll");
     if (index > 0) {
-      var tmp = item.slice(index);
-      var tmp2 = item.slice(0, index);
+      const tmp = item.slice(index);
+      const tmp2 = item.slice(0, index);
       console.log("fix eraseAll", tmp2, tmp);
 
       items[i] = tmp2;

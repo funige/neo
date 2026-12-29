@@ -20,7 +20,7 @@
 /** @typedef {import("./widgets.js").ColorTip} ColorTip */
 /** @typedef {import("./widgets.js").ReserveControl} ReserveControl */
 
-var Neo = {};
+const Neo = {};
 Neo.version = "PACKAGE_JSON_VERSION";
 /** @type {Painter} */
 Neo.painter;
