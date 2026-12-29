@@ -1,5 +1,5 @@
-"use strict";
 //@ts-check
+"use strict";
 import { Neo } from "./neo.js";
 /** @type {Object.<string, Object.<string, string>>} */
 export const dictionary = {
@@ -188,12 +188,12 @@ export const dictionary = {
 };
 
 export const translate = (function () {
-  var language =
+  const language =
     (window.navigator.languages && window.navigator.languages[0]) ||
     window.navigator.language;
 
-  var lang = "en";
-  for (var key in dictionary) {
+  let lang = "en";
+  for (const key in dictionary) {
     if (language.indexOf(key) == 0) {
       lang = key;
       break;
