@@ -1,5 +1,5 @@
-"use strict";
 // @ts-check
+"use strict";
 /** @typedef {import("./painter.js").Painter} Painter */
 /** @typedef {import("./widgets.js").Button} Button */
 /** @typedef {import("./widgets.js").FillButton} FillButton */
